@@ -1,6 +1,9 @@
 
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<title>Book Roulette</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 <link rel="icon" href="data:,">
 </head>
@@ -77,6 +80,22 @@
 
 
 
+    .epub {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        margin: 20px auto;
+        background-color: green;
+        line-height: 200px;
+        font-size: 25px;
+        font-family: Sans-Serif;
+        color: white;
+        border: 0;
+        cursor: pointer;
+    }
+
     body {
 
         background-image: url(/static/images/col.jpg);
@@ -115,6 +134,9 @@
 </form>
 <form action="/tab" method="post">
 <button type="submit" class="tab">Browser</button>
+</form>
+<form action="/epub" method="post">
+<button type="submit" class="epub">EPUB</button>
 </form>
 <script>
     
