@@ -9,6 +9,7 @@ Gutenberg ebook number and fetching it straight from gutenberg.org.
 import os
 import random
 import re
+import threading
 
 import requests
 from flask import Flask, Response, abort, redirect, render_template, send_from_directory
@@ -28,8 +29,14 @@ HEADERS = {"User-Agent": "BookRoulette/2.0 (+https://github.com/jbrandes/BookRou
 BOOK_FILTERS = {"copyright": "false", "languages": "en", "mime_type": "text/plain"}
 
 
+# One shared session keeps connections to Gutendex and Gutenberg open between
+# requests, which saves a TLS handshake on every spin.
+_session = requests.Session()
+_session.headers.update(HEADERS)
+
+
 def _get(url, **kwargs):
-    resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT, **kwargs)
+    resp = _session.get(url, timeout=TIMEOUT, **kwargs)
     resp.raise_for_status()
     return resp
 
@@ -39,14 +46,66 @@ def _book_from_gutendex(data):
     return {"id": data["id"], "title": data["title"], "author": authors}
 
 
+# Gutendex is free but slow (often several seconds per request), so we never
+# make a visitor wait on it if we can help it: books from random catalog pages
+# are kept in a small in-memory pool, and the pool is refilled in the
+# background before it runs out. The catalog size is cached too.
+POOL_LOW_WATER = 16
+_pool = []
+_pool_lock = threading.Lock()
+_refilling = threading.Event()
+_catalog_count = None
+
+
+def _fetch_random_page():
+    """Return the books on one random Gutendex catalog page."""
+    global _catalog_count
+    if _catalog_count is None:
+        _catalog_count = _get(GUTENDEX_URL, params=BOOK_FILTERS).json()["count"]
+    page = random.randint(1, max(1, -(-_catalog_count // PAGE_SIZE)))
+    results = _get(GUTENDEX_URL, params={**BOOK_FILTERS, "page": page}).json()["results"]
+    return [_book_from_gutendex(b) for b in results]
+
+
+def _refill_pool():
+    try:
+        books = _fetch_random_page()
+        with _pool_lock:
+            _pool.extend(books)
+    except (requests.RequestException, KeyError, ValueError) as exc:
+        app.logger.warning("Could not refill book pool from Gutendex: %s", exc)
+    finally:
+        _refilling.clear()
+
+
+def _refill_in_background():
+    if not _refilling.is_set():
+        _refilling.set()
+        threading.Thread(target=_refill_pool, daemon=True).start()
+
+
+def _take_from_pool():
+    with _pool_lock:
+        book = _pool.pop(random.randrange(len(_pool))) if _pool else None
+        low = len(_pool) < POOL_LOW_WATER
+    if low:
+        _refill_in_background()
+    return book
+
+
 def random_book():
     """Return {'id', 'title', 'author'} for a random public-domain book."""
+    book = _take_from_pool()
+    if book:
+        return book
+    # Pool is empty (first spin after a restart): fetch a page right now.
     try:
-        count = _get(GUTENDEX_URL, params=BOOK_FILTERS).json()["count"]
-        page = random.randint(1, max(1, -(-count // PAGE_SIZE)))
-        results = _get(GUTENDEX_URL, params={**BOOK_FILTERS, "page": page}).json()["results"]
-        if results:
-            return _book_from_gutendex(random.choice(results))
+        books = _fetch_random_page()
+        if books:
+            random.shuffle(books)
+            with _pool_lock:
+                _pool.extend(books[1:])
+            return books[0]
     except (requests.RequestException, KeyError, ValueError) as exc:
         app.logger.warning("Gutendex unavailable, falling back to gutenberg.org: %s", exc)
 
@@ -156,6 +215,9 @@ def read(book_id):
         **_metadata_from_text(text),
     )
 
+
+# Start filling the pool as soon as the app boots, so the first spin is fast too.
+_refill_in_background()
 
 if __name__ == "__main__":
     app.run(debug=True)
