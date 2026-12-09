@@ -1,11 +1,11 @@
-{% from "_partials.html" import wheel, icon, loader, favicon %}
+{% from "_partials.html" import wheel, icon, loader, favicon, preview with context %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book Roulette — discover something new</title>
-<meta name="description" content="Spin the wheel and get a random free public-domain book from Project Gutenberg.">
+{{ preview("Book Roulette: discover something new", "Spin the wheel and get a surprise free classic from Project Gutenberg. Read it right in your browser or download it as plain text or EPUB.") }}
 {{ favicon() }}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>

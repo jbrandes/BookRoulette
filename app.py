@@ -16,6 +16,15 @@ from flask import Flask, Response, abort, redirect, render_template, send_from_d
 
 app = Flask(__name__, static_url_path="/static")
 
+# Public address of the site, used for link previews (Open Graph tags), which
+# need absolute URLs.
+SITE_URL = os.environ.get("SITE_URL", "https://bookroulette.onrender.com").rstrip("/")
+
+
+@app.context_processor
+def _site_url():
+    return {"site_url": SITE_URL}
+
 GUTENDEX_URL = os.environ.get("GUTENDEX_URL", "https://gutendex.com/books/")
 GUTENBERG_URL = "https://www.gutenberg.org"
 PAGE_SIZE = 32  # Gutendex returns 32 books per page
