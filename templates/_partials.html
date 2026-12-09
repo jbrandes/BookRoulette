@@ -31,3 +31,21 @@
 {% macro favicon() -%}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23a3302a' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23a3302a'/%3E%3C/svg%3E">
 {%- endmacro %}
+
+{% macro preview(title, description, path="/") -%}
+<meta name="description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Book Roulette">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site_url }}{{ path }}">
+<meta property="og:image" content="{{ site_url }}/static/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Book Roulette: one spin, one surprise book">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ site_url }}/static/images/og-image.jpg">
+<meta name="theme-color" content="#a3302a">
+{%- endmacro %}
