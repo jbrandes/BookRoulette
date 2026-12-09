@@ -1,3 +1,5 @@
+**Try it live: https://bookroulette.onrender.com/** (free hosting, so the first visit after a quiet spell can take about a minute to wake up)
+
 Book Roulette is a Python/Flask web app that hands you a random free public-domain book from Project Gutenberg. Click a button and you get a surprise book to:
 
 - **Spin & read now**: read it right in the page, with adjustable text size, sepia/light/dark themes and a reading progress bar (each roll gets its own shareable `/read/<id>` link)
