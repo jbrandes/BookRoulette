@@ -1,176 +1,42 @@
-
+{% from "_partials.html" import wheel, icon, loader, favicon %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Book Roulette</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Roulette — discover something new</title>
+<meta name="description" content="Spin the wheel and get a random free public-domain book from Project Gutenberg.">
+{{ favicon() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-<style>
-    h1 {
-        text-align: center; 
-        color: #9C0707;
-    }
-    h2 {
-        text-align: center; 
-        font-style: italic;
-        color: #9C0707;
-        
-    }
-    
-    h3 {
-        
-        text-align: center;
-        color: #9C0707;
-    }
-    body {
-        background-color: powderblue;
-    }
-    
-    
-    .download {
-        
+<main class="home">
+  <section class="card">
+    {{ wheel("wheel-mark") }}
+    <p class="eyebrow">Free public-domain classics</p>
+    <h1>Book Roulette</h1>
+    <p class="tagline">Discover something new. One spin, one surprise book.</p>
 
-        text-align: center;
-        width: 200px;
-        height: 200px;
-        border-radius: 50%;
-        display: inline-block;
-        text-align: center;
-        font-size: 25px;
-        margin: 0  auto;
-        background-color: red;
-        padding: 0px 45px ;
-        display: flex;
-        vertical-align: center;
-        justify-content: left;
-        line-height: 200px;
-        vertical-align: middle;
-        margin-left: auto;
-        margin-right: auto;
-        font-family: Sans-Serif;
-       
-        
-        
-    }
+    <div class="actions">
+      <form action="/tab" method="post" data-loading="read">
+        <button type="submit" class="btn btn-primary btn-lg">{{ icon("book") }} Spin &amp; read now</button>
+      </form>
+      <p class="divider">or download a surprise</p>
+      <div class="secondary-actions">
+        <form action="/download" method="post" data-loading="txt">
+          <button type="submit" class="btn btn-ghost">{{ icon("download") }} Plain text</button>
+        </form>
+        <form action="/epub" method="post" data-loading="epub">
+          <button type="submit" class="btn btn-ghost">{{ icon("download") }} EPUB</button>
+        </form>
+      </div>
+    </div>
 
-
-    .tab {
-        
-        
-        width: 200px;
-        height: 200px;
-        border-radius: 50%;
-        display: inline-block;
-        text-align: center;
-        font-size: 25px;
-        margin: auto;
-        background-color: blue;
-        padding: 10px 47px 47px 10px;
-        display: flex;
-        vertical-align: center;
-        justify-content: right;
-        line-height: 180px;
-        font-family: Sans-Serif;
-
-}
-
-
-
-
-    .epub {
-        width: 200px;
-        height: 200px;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        margin: 20px auto;
-        background-color: green;
-        line-height: 200px;
-        font-size: 25px;
-        font-family: Sans-Serif;
-        color: white;
-        border: 0;
-        cursor: pointer;
-    }
-
-    body {
-
-        background-image: url(/static/images/col.jpg);
-        background-position: center center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-attachment: fixed;
-       
-
-        
-}
-    
-
- 
- 
-   .textborder {
-
-  	color: black;
-        border-style: solid;
-        border-width:4px;
-        background-color: white;
-      
-
-
-}
-
-
-</style>
-<div class="textborder">
-<h1>Book Roulette</h1>
-<h2>Discover Something New</h2>
-<h3>Click a button to get a surprise book</h3>
-</div>
-<form action="/download" method="post">
-<button type="submit" class="download">Download</button>
-</form>
-<form action="/tab" method="post">
-<button type="submit" class="tab">Browser</button>
-</form>
-<form action="/epub" method="post">
-<button type="submit" class="epub">EPUB</button>
-</form>
-<script>
-    
-</script>
-
+    <p class="fineprint">Books come from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>.
+      EPUB works with most e-readers, including Kindle, Kobo and Apple Books.</p>
+  </section>
+</main>
+{{ loader() }}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

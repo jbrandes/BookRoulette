@@ -1,33 +1,57 @@
+{% from "_partials.html" import wheel, icon, loader, favicon %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ title }} | Book Roulette</title>
-<link rel="icon" href="data:,">
-<style>
-    body { background-color: powderblue; font-family: Georgia, serif; margin: 0; }
-    header { background: white; border-bottom: 4px solid black; padding: 16px; text-align: center; }
-    h1 { color: #9C0707; margin: 0 0 4px; }
-    h2 { color: #9C0707; font-style: italic; font-weight: normal; margin: 0 0 12px; }
-    nav a, nav button { margin: 4px; padding: 8px 14px; border-radius: 20px; border: 0;
-        color: white; text-decoration: none; font: 16px Sans-Serif; cursor: pointer; display: inline-block; }
-    .again { background: blue; } .epub { background: green; } .source { background: #555; }
-    nav form { display: inline; }
-    pre { background: white; max-width: 46em; margin: 24px auto; padding: 24px;
-        white-space: pre-wrap; font-family: Georgia, serif; font-size: 18px; line-height: 1.5; }
-</style>
+{{ favicon() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script>
+  // Apply saved reader settings before first paint (no flash).
+  try { document.documentElement.dataset.theme = localStorage.getItem("br-theme") || "sepia"; } catch (e) {}
+</script>
 </head>
-<body>
-<header>
-    <h1>{{ title }}</h1>
-    <h2>{{ author }}</h2>
-    <nav>
-        <form action="/tab" method="post"><button type="submit" class="again">Spin again</button></form>
-        <a class="epub" href="{{ epub }}">Get the EPUB</a>
-        <a class="source" href="{{ source }}" target="_blank" rel="noopener">On Project Gutenberg</a>
-    </nav>
+<body class="reader">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">{{ wheel() }}<span class="hide-sm">Book Roulette</span></a>
+    <div class="topbar-title">{{ title }} · {{ author }}</div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="size-down" aria-label="Smaller text" title="Smaller text">A−</button>
+      <button type="button" class="icon-btn" id="size-up" aria-label="Larger text" title="Larger text">A+</button>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Change theme" title="Change theme">{{ icon("theme") }}</button>
+      <form action="/tab" method="post" data-loading="read">
+        <button type="submit" class="btn btn-primary">{{ icon("shuffle") }}<span class="hide-sm">Spin again</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
 </header>
-<pre>{{ book }}</pre>
+
+<main>
+  <section class="book-head">
+    <p class="eyebrow">Your spin landed on</p>
+    <h1>{{ title }}</h1>
+    <p class="author">by {{ author }}</p>
+    <div class="book-actions">
+      <button type="button" class="btn btn-ghost" id="txt-btn" data-title="{{ title }}">{{ icon("download") }} Plain text</button>
+      <a class="btn btn-ghost" href="{{ epub }}">{{ icon("download") }} EPUB</a>
+      <a class="btn btn-ghost" href="{{ source }}" target="_blank" rel="noopener">{{ icon("external") }} Project Gutenberg</a>
+    </div>
+    <div class="ornament" aria-hidden="true">❦</div>
+  </section>
+
+  <article class="book-text" id="book-text">{{ book }}</article>
+
+  <section class="book-end">
+    <p>The end. Ready for another?</p>
+    <form action="/tab" method="post" data-loading="read">
+      <button type="submit" class="btn btn-primary btn-lg">{{ icon("shuffle") }} Spin again</button>
+    </form>
+  </section>
+</main>
+{{ loader() }}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

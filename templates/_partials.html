@@ -1,0 +1,33 @@
+{% macro wheel(cls="") -%}
+<svg class="{{ cls }}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+  <circle cx="32" cy="32" r="28"/>
+  <circle cx="32" cy="32" r="7" fill="currentColor" stroke="none"/>
+  <path d="M32 4v14M32 46v14M4 32h14M46 32h14M12.2 12.2l9.9 9.9M41.9 41.9l9.9 9.9M51.8 12.2l-9.9 9.9M22.1 41.9l-9.9 9.9"/>
+  <circle cx="32" cy="10" r="3" fill="currentColor" stroke="none"/>
+</svg>
+{%- endmacro %}
+
+{% macro icon(name) -%}
+{% if name == "book" %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+{% elif name == "download" %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+{% elif name == "shuffle" %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+{% elif name == "external" %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M18 14v6H4V6h6"/></svg>
+{% elif name == "theme" %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+{% endif %}
+{%- endmacro %}
+
+{% macro loader() -%}
+<div class="loader" id="loader" role="status" aria-live="polite" aria-hidden="true">
+  <div class="loader-box">
+    {{ wheel("loader-wheel") }}
+    <p class="loader-title" id="loader-title">Spinning the wheel…</p>
+    <p class="loader-hint" id="loader-hint"></p>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+{%- endmacro %}
+
+{% macro favicon() -%}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23a3302a' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23a3302a'/%3E%3C/svg%3E">
+{%- endmacro %}
