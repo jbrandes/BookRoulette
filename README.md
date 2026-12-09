@@ -1,3 +1,17 @@
-Book Roulette is a Python/Flask web app that utilizes the Project Gutenberg book database. Every time the user clicks either the download or browser button in the HTML it generates a randomly chosen book. The Project Gutenberg API itemizes all books by number, so I created a Python formula to work within their catalog and choose one at random. 
+Book Roulette is a Python/Flask web app that hands you a random free public-domain book from Project Gutenberg. Click a button and you get a surprise book to:
 
-The front-end is HTML/CSS and is deployed on Heroku. 
+- **Browser**: read it right in the page (each roll gets its own shareable `/read/<id>` link)
+- **Download**: save it as a plain-text file
+- **EPUB**: save it as an EPUB for your e-reader
+
+Random books are picked through the [Gutendex](https://gutendex.com) API, a free JSON index of the Gutenberg catalog, filtered to public-domain English books. If Gutendex is down, the app falls back to choosing a random Gutenberg ebook number and fetching it straight from gutenberg.org.
+
+## Running it
+
+```
+pip install -r requirements.txt
+flask --app app run           # development
+gunicorn app:app              # production
+```
+
+Optional environment variables: `GUTENDEX_URL` (point at a self-hosted Gutendex) and `MAX_EBOOK_ID` (upper bound for the fallback picker).
